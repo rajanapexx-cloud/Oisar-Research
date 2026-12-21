@@ -724,6 +724,86 @@
         </div>
       </section>
 
+      <!-- MILESTONE PHASE & BROKERAGE JOURNEY TRACKER (Start Date -> End Date, Days, Brokerage) -->
+      <section id="milestonePhaseTrackerSection" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100 dark:border-slate-800">
+        <!-- Header Row -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border border-amber-200/70 dark:border-amber-800/40 flex items-center justify-center font-bold text-lg shadow-xs">
+              ⏱️
+            </span>
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white tracking-tight">Milestone Phase &amp; Brokerage Tracker</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Exact start-to-end dates, days taken &amp; brokerage paid per capital milestone</p>
+            </div>
+          </div>
+
+          <!-- Step Size Toggle -->
+          <div class="inline-flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700 select-none" id="phaseStepToggle">
+            <button onclick="setPhaseStepMode(10000)" data-step="10000" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-900 dark:bg-emerald-600 text-white shadow-xs transition">₹10k Steps</button>
+            <button onclick="setPhaseStepMode(5000)" data-step="5000" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">₹5k Steps</button>
+          </div>
+        </div>
+
+        <!-- Custom Range Inspector Card (Default: ₹10,000 -> ₹20,000) -->
+        <div class="bg-[#eef6f1] dark:bg-slate-800/80 border border-emerald-200/80 dark:border-emerald-900/40 rounded-2xl p-4 sm:p-5 mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <!-- Quick Select Presets -->
+            <div class="flex flex-wrap items-center gap-1.5" id="phaseQuickPresets">
+              <span class="text-[11px] font-bold text-emerald-900/70 dark:text-emerald-300 mr-1">Quick Check:</span>
+              <button onclick="setCustomPhasePreset(10000, 15000)" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-white/80 dark:bg-slate-700 border border-emerald-900/15 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-white transition">₹10k ➔ ₹15k</button>
+              <button onclick="setCustomPhasePreset(10000, 20000)" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-[#0d221a] text-white border border-[#0d221a] shadow-xs transition">₹10k ➔ ₹20k</button>
+              <button onclick="setCustomPhasePreset(15000, 20000)" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-white/80 dark:bg-slate-700 border border-emerald-900/15 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-white transition">₹15k ➔ ₹20k</button>
+              <button onclick="setCustomPhasePreset(20000, 30000)" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-white/80 dark:bg-slate-700 border border-emerald-900/15 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-white transition">₹20k ➔ ₹30k</button>
+              <button onclick="setCustomPhasePreset(10000, 100000)" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-white/80 dark:bg-slate-700 border border-emerald-900/15 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-white transition">₹10k ➔ ₹1L</button>
+            </div>
+
+            <!-- Custom From / To Numeric Inputs -->
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-emerald-900/15 dark:border-slate-700 rounded-xl px-2.5 py-1.5">
+                <span class="text-[11px] font-bold text-slate-400">From ₹</span>
+                <input type="number" id="phaseInputFrom" value="10000" min="0" step="500" oninput="handleCustomPhaseChange()" class="w-20 text-xs font-extrabold text-slate-900 dark:text-white bg-transparent focus:outline-none" />
+              </div>
+              <span class="text-xs font-bold text-slate-500">➔</span>
+              <div class="flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-emerald-900/15 dark:border-slate-700 rounded-xl px-2.5 py-1.5">
+                <span class="text-[11px] font-bold text-slate-400">To ₹</span>
+                <input type="number" id="phaseInputTo" value="20000" min="500" step="500" oninput="handleCustomPhaseChange()" class="w-20 text-xs font-extrabold text-slate-900 dark:text-white bg-transparent focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Range Result Cards -->
+          <div id="phaseCustomResultGrid" class="grid grid-cols-2 md:grid-cols-5 gap-3">
+            <!-- Dynamically populated by JS -->
+          </div>
+        </div>
+
+        <!-- Step-by-Step Phase Ledger (Desktop Table + Mobile Cards) -->
+        <div class="overflow-x-auto hidden md:block rounded-xl border border-slate-100 dark:border-slate-800">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-800/80 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-700">
+                <th class="py-3 px-4">Milestone Phase</th>
+                <th class="py-3 px-4">Start Date</th>
+                <th class="py-3 px-4">End Date</th>
+                <th class="py-3 px-4">Days Taken</th>
+                <th class="py-3 px-4">Brokerage / Charges</th>
+                <th class="py-3 px-4">Trades &amp; Net P&amp;L</th>
+                <th class="py-3 px-4 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody id="phaseLedgerTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Card List -->
+        <div id="phaseLedgerMobileCards" class="md:hidden flex flex-col gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
       <!-- MIDDLE ROW: Performance Overview (Single Stacked Candle: Net Profit + Brokerage/Tax) & CAGR -->
       <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
@@ -4112,8 +4192,389 @@
         if (nextSubEl) nextSubEl.innerText = `Target portfolio: ${formatINR(portfolioValue + nextMonthTargetProfit)}`;
       }
 
+      // 5. Render Milestone Phase & Brokerage Journey Tracker
+      window.latestPhaseTrackerData = { portfolioValue, closedTrades, initialCapital };
+      renderMilestonePhaseTracker(portfolioValue, closedTrades, initialCapital);
+
       if (typeof lucide !== 'undefined' && lucide.createIcons) {
         lucide.createIcons();
+      }
+    }
+
+    let phaseStepSize = 10000;
+
+    function parseLocalYMD(dateStr) {
+      if (!dateStr || typeof dateStr !== 'string') return new Date();
+      const parts = dateStr.slice(0, 10).split('-');
+      if (parts.length === 3) {
+        const y = parseInt(parts[0], 10);
+        const m = parseInt(parts[1], 10) - 1;
+        const d = parseInt(parts[2], 10);
+        if (!isNaN(y) && !isNaN(m) && !isNaN(d)) return new Date(y, m, d);
+      }
+      const parsed = new Date(dateStr);
+      return isNaN(parsed) ? new Date() : new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+    }
+
+    function formatDisplayDateIN(dateStrOrObj) {
+      if (!dateStrOrObj) return '—';
+      const d = dateStrOrObj instanceof Date ? dateStrOrObj : parseLocalYMD(dateStrOrObj);
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      return `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function buildMilestoneEventStream(closedTrades = [], capitalLogs = [], initialCapital = 10000) {
+      const combined = [
+        ...(capitalLogs || []).map((c, idx) => ({
+          dateStr: c.date,
+          isTrade: false,
+          orderType: 0,
+          origIdx: idx,
+          delta: c.type === 'DEPOSIT' ? (parseFloat(c.amount) || 0) : -(parseFloat(c.amount) || 0),
+          charges: 0,
+          pnl: 0,
+          grossPnl: 0
+        })),
+        ...(closedTrades || []).map((t, idx) => ({
+          dateStr: t.exitDate || t.date,
+          isTrade: true,
+          orderType: 1,
+          origIdx: idx,
+          delta: t.pnl || 0,
+          charges: t.charges || 0,
+          pnl: t.pnl || 0,
+          grossPnl: t.grossPnl !== undefined ? t.grossPnl : ((t.pnl || 0) + (t.charges || 0))
+        }))
+      ].filter(e => !!e.dateStr);
+
+      combined.sort((a, b) => {
+        const da = parseLocalYMD(a.dateStr).getTime();
+        const db = parseLocalYMD(b.dateStr).getTime();
+        if (da !== db) return da - db;
+        if (a.orderType !== b.orderType) return a.orderType - b.orderType;
+        return a.origIdx - b.origIdx;
+      });
+
+      let runningEq = initialCapital;
+      return combined.map(ev => {
+        const prevEq = runningEq;
+        runningEq = Number((runningEq + ev.delta).toFixed(2));
+        return { ...ev, prevEq, newEq: runningEq };
+      });
+    }
+
+    function analyzePhaseRange(events, initialCapital, currentPortfolioValue, fromAmt, toAmt) {
+      if (isNaN(fromAmt) || isNaN(toAmt) || toAmt <= fromAmt) {
+        return { invalid: true };
+      }
+
+      if (events.length === 0) {
+        return {
+          status: currentPortfolioValue >= toAmt ? 'COMPLETED' : (currentPortfolioValue >= fromAmt ? 'IN_PROGRESS' : 'UPCOMING'),
+          startDate: null,
+          endDate: null,
+          calendarDays: 0,
+          activeDays: 0,
+          brokerage: 0,
+          netPnl: 0,
+          grossPnl: 0,
+          tradesCount: 0,
+          progressPct: Math.min(100, Math.max(0, ((currentPortfolioValue - fromAmt) / (toAmt - fromAmt)) * 100))
+        };
+      }
+
+      const todayMidnight = new Date();
+      todayMidnight.setHours(0, 0, 0, 0);
+
+      let startIdx = -1;
+      let startDateStr = null;
+      let singleEventCross = false;
+
+      if (initialCapital >= fromAmt) {
+        startIdx = 0;
+        startDateStr = events[0].dateStr;
+      } else {
+        const hitStart = events.findIndex(e => e.newEq >= fromAmt);
+        if (hitStart === -1) {
+          if (currentPortfolioValue >= fromAmt) {
+            // Reached only via open holdings today
+            startIdx = events.length;
+            startDateStr = todayMidnight.toISOString().slice(0, 10);
+          } else {
+            return {
+              status: 'UPCOMING',
+              startDate: null,
+              endDate: null,
+              calendarDays: 0,
+              activeDays: 0,
+              brokerage: 0,
+              netPnl: 0,
+              grossPnl: 0,
+              tradesCount: 0,
+              progressPct: 0
+            };
+          }
+        } else {
+          startDateStr = events[hitStart].dateStr;
+          if (events[hitStart].newEq >= toAmt) {
+            startIdx = hitStart;
+            singleEventCross = true;
+          } else {
+            startIdx = hitStart + 1;
+          }
+        }
+      }
+
+      let endIdx = -1;
+      let endDateStr = null;
+      let status = 'IN_PROGRESS';
+
+      if (singleEventCross) {
+        endIdx = startIdx;
+        endDateStr = events[endIdx].dateStr;
+        status = 'COMPLETED';
+      } else {
+        for (let i = startIdx; i < events.length; i++) {
+          if (events[i].newEq >= toAmt) {
+            endIdx = i;
+            endDateStr = events[i].dateStr;
+            status = 'COMPLETED';
+            break;
+          }
+        }
+        if (status !== 'COMPLETED' && currentPortfolioValue >= toAmt) {
+          endIdx = events.length - 1;
+          endDateStr = todayMidnight.toISOString().slice(0, 10);
+          status = 'COMPLETED';
+        }
+      }
+
+      if (status !== 'COMPLETED') {
+        endIdx = events.length - 1;
+      }
+
+      const slice = startIdx <= endIdx ? events.slice(startIdx, endIdx + 1) : [];
+      const phaseTrades = slice.filter(e => e.isTrade);
+      const brokerage = phaseTrades.reduce((s, e) => s + (e.charges || 0), 0);
+      const netPnl = phaseTrades.reduce((s, e) => s + (e.pnl || 0), 0);
+      const grossPnl = phaseTrades.reduce((s, e) => s + (e.grossPnl || 0), 0);
+      const activeDays = new Set(phaseTrades.map(e => e.dateStr.slice(0, 10))).size;
+
+      const startD = parseLocalYMD(startDateStr);
+      const endD = status === 'COMPLETED' ? parseLocalYMD(endDateStr) : todayMidnight;
+      const calendarDays = Math.max(0, Math.round((endD - startD) / 86400000));
+      const progressPct = status === 'COMPLETED'
+        ? 100
+        : Math.min(99.9, Math.max(0, ((currentPortfolioValue - fromAmt) / (toAmt - fromAmt)) * 100));
+
+      return {
+        status,
+        startDate: startDateStr,
+        endDate: status === 'COMPLETED' ? endDateStr : null,
+        calendarDays,
+        activeDays,
+        brokerage,
+        netPnl,
+        grossPnl,
+        tradesCount: phaseTrades.length,
+        progressPct
+      };
+    }
+
+    function setPhaseStepMode(step) {
+      phaseStepSize = step;
+      const btns = document.querySelectorAll('#phaseStepToggle button');
+      btns.forEach(b => {
+        if (parseInt(b.dataset.step, 10) === step) {
+          b.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-900 dark:bg-emerald-600 text-white shadow-xs transition';
+        } else {
+          b.className = 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition';
+        }
+      });
+      if (window.latestPhaseTrackerData) {
+        const d = window.latestPhaseTrackerData;
+        renderMilestonePhaseTracker(d.portfolioValue, d.closedTrades, d.initialCapital);
+      }
+    }
+
+    function setCustomPhasePreset(fromAmt, toAmt) {
+      const inpFrom = document.getElementById('phaseInputFrom');
+      const inpTo = document.getElementById('phaseInputTo');
+      if (inpFrom) inpFrom.value = fromAmt;
+      if (inpTo) inpTo.value = toAmt;
+
+      // Update active preset pill highlight
+      const presetBtns = document.querySelectorAll('#phaseQuickPresets button');
+      presetBtns.forEach(btn => {
+        const attr = btn.getAttribute('onclick') || '';
+        const active = attr.includes(`(${fromAmt}, ${toAmt})`);
+        btn.className = active
+          ? 'px-2.5 py-1 text-[11px] font-bold rounded-lg bg-[#0d221a] text-white border border-[#0d221a] shadow-xs transition'
+          : 'px-2.5 py-1 text-[11px] font-bold rounded-lg bg-white/80 dark:bg-slate-700 border border-emerald-900/15 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-white transition';
+      });
+
+      handleCustomPhaseChange();
+    }
+
+    function handleCustomPhaseChange() {
+      if (!window.latestPhaseTrackerData) return;
+      const d = window.latestPhaseTrackerData;
+      const events = buildMilestoneEventStream(d.closedTrades, state.capitalLogs || [], d.initialCapital);
+      renderCustomPhaseInspector(events, d.initialCapital, d.portfolioValue);
+    }
+
+    function renderCustomPhaseInspector(events, initialCapital, portfolioValue) {
+      const grid = document.getElementById('phaseCustomResultGrid');
+      if (!grid) return;
+
+      const fromAmt = parseFloat(document.getElementById('phaseInputFrom')?.value);
+      const toAmt = parseFloat(document.getElementById('phaseInputTo')?.value);
+      const res = analyzePhaseRange(events, initialCapital, portfolioValue, fromAmt, toAmt);
+
+      if (res.invalid) {
+        grid.innerHTML = `<div class="col-span-full text-xs font-bold text-rose-600 py-2">Please enter a "To ₹" amount greater than "From ₹".</div>`;
+        return;
+      }
+
+      const statusBadge = res.status === 'COMPLETED'
+        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">Completed ✅</span>`
+        : (res.status === 'IN_PROGRESS'
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200">In Progress ⚡</span>`
+          : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-600 border border-slate-200">Upcoming 🔒</span>`);
+
+      const remToTarget = Math.max(0, toAmt - portfolioValue);
+      const daysLabel = res.status === 'UPCOMING'
+        ? '—'
+        : (res.calendarDays === 0 ? 'Same Day (1d)' : `${res.calendarDays} Day${res.calendarDays === 1 ? '' : 's'}`);
+      const brokPct = res.grossPnl > 0 ? ((res.brokerage / res.grossPnl) * 100).toFixed(1) : '0.0';
+
+      grid.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-emerald-900/10 dark:border-slate-700 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[10px] font-bold uppercase text-slate-400">Range Status</span>
+            ${statusBadge}
+          </div>
+          <div class="text-sm font-black text-slate-900 dark:text-white">${res.progressPct.toFixed(1)}% Done</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">${res.status === 'COMPLETED' ? 'Target milestone hit' : (res.status === 'IN_PROGRESS' ? formatINR(remToTarget) + ' left to goal' : 'Need ' + formatINR(Math.max(0, fromAmt - portfolioValue)) + ' to enter')}</div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-emerald-900/10 dark:border-slate-700 flex flex-col justify-between">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Start ➔ End Date</span>
+          <div class="text-xs font-extrabold text-slate-900 dark:text-white mt-1">${res.startDate ? formatDisplayDateIN(res.startDate) : '—'}</div>
+          <div class="text-[11px] font-bold ${res.status === 'COMPLETED' ? 'text-emerald-600 dark:text-emerald-400' : 'text-indigo-600 dark:text-indigo-400'} mt-0.5">
+            ➔ ${res.status === 'COMPLETED' ? formatDisplayDateIN(res.endDate) : (res.status === 'IN_PROGRESS' ? 'Ongoing (Today)' : 'Not Started')}
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-emerald-900/10 dark:border-slate-700 flex flex-col justify-between">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Kitne Din (Days)</span>
+          <div class="text-lg font-black text-indigo-700 dark:text-indigo-400 mt-0.5">${daysLabel}</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">${res.activeDays} trading days • ${res.tradesCount} trades</div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-amber-200/80 dark:border-amber-800/40 flex flex-col justify-between">
+          <span class="text-[10px] font-bold uppercase text-amber-600 dark:text-amber-400">Total Brokerage</span>
+          <div class="text-lg font-black text-amber-600 dark:text-amber-400 mt-0.5">${formatINR(res.brokerage)}</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">${res.grossPnl > 0 ? brokPct + '% of Gross Profit' : 'Charges & taxes paid'}</div>
+        </div>
+
+        <div class="col-span-2 md:col-span-1 bg-white dark:bg-slate-900 rounded-xl p-3 border border-emerald-900/10 dark:border-slate-700 flex flex-col justify-between">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Phase Net P&amp;L</span>
+          <div class="text-lg font-black ${res.netPnl >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600'} mt-0.5">${formatINR(res.netPnl, true)}</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Gross: ${formatINR(res.grossPnl, true)}</div>
+        </div>
+      `;
+    }
+
+    function renderMilestonePhaseTracker(portfolioValue, closedTrades = [], initialCapital = 10000) {
+      const events = buildMilestoneEventStream(closedTrades, state.capitalLogs || [], initialCapital);
+      renderCustomPhaseInspector(events, initialCapital, portfolioValue);
+
+      const startAnchor = initialCapital < 10000 ? 5000 : 10000;
+      const phases = [];
+      for (let low = startAnchor; low < 100000; low += phaseStepSize) {
+        const high = Math.min(100000, low + phaseStepSize);
+        const analysis = analyzePhaseRange(events, initialCapital, portfolioValue, low, high);
+        phases.push({ low, high, ...analysis });
+      }
+
+      // Show completed + in-progress + next 2 upcoming phases (or toggle up to 1L seamlessly; ₹10k steps only has 9 rows total, so showing all 9 is super clean; for ₹5k steps cap upcoming at 2 after active to keep table compact)
+      const visiblePhases = phaseStepSize === 10000
+        ? phases
+        : phases.filter((p, idx) => p.status !== 'UPCOMING' || idx === 0 || phases[idx - 1]?.status !== 'UPCOMING' || phases[idx - 2]?.status !== 'UPCOMING');
+
+      const tbody = document.getElementById('phaseLedgerTableBody');
+      const mobileContainer = document.getElementById('phaseLedgerMobileCards');
+
+      if (tbody) {
+        tbody.innerHTML = visiblePhases.map(p => {
+          const rowHighlight = p.status === 'IN_PROGRESS'
+            ? 'bg-emerald-50/40 dark:bg-emerald-950/20'
+            : (p.status === 'UPCOMING' ? 'opacity-65' : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/50');
+          const statusPill = p.status === 'COMPLETED'
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Completed ✅</span>`
+            : (p.status === 'IN_PROGRESS'
+              ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">${p.progressPct.toFixed(0)}% Active ⚡</span>`
+              : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500 border border-slate-200">Upcoming 🔒</span>`);
+
+          const daysTxt = p.status === 'UPCOMING'
+            ? '—'
+            : `<b>${p.calendarDays === 0 ? '1d' : p.calendarDays + 'd'}</b> <span class="text-[10px] text-slate-400">(${p.activeDays} trading)</span>`;
+
+          return `
+            <tr onclick="setCustomPhasePreset(${p.low}, ${p.high})" class="cursor-pointer transition ${rowHighlight}" title="Click to inspect ₹${p.low.toLocaleString('en-IN')} to ₹${p.high.toLocaleString('en-IN')}">
+              <td class="py-3 px-4 font-extrabold text-slate-900 dark:text-white whitespace-nowrap">
+                ${formatINR(p.low)} <span class="text-slate-400 font-normal">➔</span> ${formatINR(p.high)}
+              </td>
+              <td class="py-3 px-4 font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">${p.startDate ? formatDisplayDateIN(p.startDate) : '—'}</td>
+              <td class="py-3 px-4 font-semibold ${p.status === 'COMPLETED' ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500'} whitespace-nowrap">
+                ${p.status === 'COMPLETED' ? formatDisplayDateIN(p.endDate) : (p.status === 'IN_PROGRESS' ? 'Ongoing (Today)' : '—')}
+              </td>
+              <td class="py-3 px-4 text-slate-800 dark:text-slate-200 whitespace-nowrap">${daysTxt}</td>
+              <td class="py-3 px-4 font-extrabold text-amber-600 dark:text-amber-400 whitespace-nowrap">${p.status === 'UPCOMING' ? '—' : formatINR(p.brokerage)}</td>
+              <td class="py-3 px-4 whitespace-nowrap">
+                ${p.status === 'UPCOMING' ? '—' : `<span class="font-bold ${p.netPnl >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${formatINR(p.netPnl, true)}</span> <span class="text-[10px] text-slate-400">(${p.tradesCount}T)</span>`}
+              </td>
+              <td class="py-3 px-4 text-right whitespace-nowrap">${statusPill}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      if (mobileContainer) {
+        mobileContainer.innerHTML = visiblePhases.map(p => {
+          const statusPill = p.status === 'COMPLETED'
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Completed ✅</span>`
+            : (p.status === 'IN_PROGRESS'
+              ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">${p.progressPct.toFixed(0)}% Active ⚡</span>`
+              : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500 border border-slate-200">Upcoming 🔒</span>`);
+
+          return `
+            <div onclick="setCustomPhasePreset(${p.low}, ${p.high})" class="p-3.5 rounded-xl border ${p.status === 'IN_PROGRESS' ? 'border-emerald-300 bg-emerald-50/30 dark:bg-emerald-950/20' : 'border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50'} ${p.status === 'UPCOMING' ? 'opacity-65' : ''}">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-extrabold text-slate-900 dark:text-white">${formatINR(p.low)} ➔ ${formatINR(p.high)}</span>
+                ${statusPill}
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-[11px]">
+                <div>
+                  <span class="text-[10px] text-slate-400 block">Dates</span>
+                  <span class="font-semibold text-slate-700 dark:text-slate-300">${p.startDate ? formatDisplayDateIN(p.startDate) : '—'}</span>
+                  <span class="block text-[10px] text-slate-500">➔ ${p.status === 'COMPLETED' ? formatDisplayDateIN(p.endDate) : (p.status === 'IN_PROGRESS' ? 'Today' : '—')}</span>
+                </div>
+                <div>
+                  <span class="text-[10px] text-slate-400 block">Days Taken</span>
+                  <span class="font-bold text-indigo-600 dark:text-indigo-400">${p.status === 'UPCOMING' ? '—' : (p.calendarDays === 0 ? '1d' : p.calendarDays + ' Days')}</span>
+                  <span class="block text-[10px] text-slate-400">${p.status === 'UPCOMING' ? '' : p.tradesCount + ' trades'}</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] text-slate-400 block">Brokerage</span>
+                  <span class="font-extrabold text-amber-600 dark:text-amber-400">${p.status === 'UPCOMING' ? '—' : formatINR(p.brokerage)}</span>
+                  <span class="block text-[10px] font-bold ${p.netPnl >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${p.status === 'UPCOMING' ? '' : formatINR(p.netPnl, true)}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
       }
     }
 

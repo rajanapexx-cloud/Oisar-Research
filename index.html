@@ -733,15 +733,19 @@
               ⏱️
             </span>
             <div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white tracking-tight">Milestone Phase &amp; Brokerage Tracker</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Exact start-to-end dates, days taken &amp; brokerage paid per capital milestone</p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white tracking-tight">Milestone Phase &amp; Brokerage Tracker</h3>
+                <span id="phaseDoublesSummaryBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/40">0 / 10 Doubles ➔ ₹1 Cr</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">10x doubling staircase (₹10k ➔ ₹1 Cr): start-to-end dates, days taken &amp; brokerage paid</p>
             </div>
           </div>
 
-          <!-- Step Size Toggle -->
+          <!-- Step Mode Toggle -->
           <div class="inline-flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700 select-none" id="phaseStepToggle">
-            <button onclick="setPhaseStepMode(10000)" data-step="10000" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-900 dark:bg-emerald-600 text-white shadow-xs transition">₹10k Steps</button>
-            <button onclick="setPhaseStepMode(5000)" data-step="5000" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">₹5k Steps</button>
+            <button onclick="setPhaseStepMode('double')" data-step="double" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-900 dark:bg-emerald-600 text-white shadow-xs transition">2x Double (to ₹1 Cr)</button>
+            <button onclick="setPhaseStepMode('10k')" data-step="10k" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">₹10k Steps</button>
+            <button onclick="setPhaseStepMode('5k')" data-step="5k" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">₹5k Steps</button>
           </div>
         </div>
 
@@ -751,23 +755,23 @@
             <!-- Quick Select Presets -->
             <div class="flex flex-wrap items-center gap-1.5" id="phaseQuickPresets">
               <span class="text-[11px] font-bold text-emerald-900/70 dark:text-emerald-300 mr-1">Quick Check:</span>
-              <button onclick="setCustomPhasePreset(10000, 15000)" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-white/80 dark:bg-slate-700 border border-emerald-900/15 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-white transition">₹10k ➔ ₹15k</button>
               <button onclick="setCustomPhasePreset(10000, 20000)" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-[#0d221a] text-white border border-[#0d221a] shadow-xs transition">₹10k ➔ ₹20k</button>
-              <button onclick="setCustomPhasePreset(15000, 20000)" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-white/80 dark:bg-slate-700 border border-emerald-900/15 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-white transition">₹15k ➔ ₹20k</button>
-              <button onclick="setCustomPhasePreset(20000, 30000)" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-white/80 dark:bg-slate-700 border border-emerald-900/15 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-white transition">₹20k ➔ ₹30k</button>
-              <button onclick="setCustomPhasePreset(10000, 100000)" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-white/80 dark:bg-slate-700 border border-emerald-900/15 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-white transition">₹10k ➔ ₹1L</button>
+              <button onclick="setCustomPhasePreset(20000, 40000)" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-white/80 dark:bg-slate-700 border border-emerald-900/15 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-white transition">₹20k ➔ ₹40k</button>
+              <button onclick="setCustomPhasePreset(40000, 80000)" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-white/80 dark:bg-slate-700 border border-emerald-900/15 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-white transition">₹40k ➔ ₹80k</button>
+              <button onclick="setCustomPhasePreset(80000, 160000)" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-white/80 dark:bg-slate-700 border border-emerald-900/15 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-white transition">₹80k ➔ ₹1.6L</button>
+              <button onclick="setCustomPhasePreset(10000, 10000000)" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-white/80 dark:bg-slate-700 border border-emerald-900/15 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-white transition">₹10k ➔ ₹1 Cr</button>
             </div>
 
             <!-- Custom From / To Numeric Inputs -->
             <div class="flex items-center gap-2 flex-wrap">
               <div class="flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-emerald-900/15 dark:border-slate-700 rounded-xl px-2.5 py-1.5">
                 <span class="text-[11px] font-bold text-slate-400">From ₹</span>
-                <input type="number" id="phaseInputFrom" value="10000" min="0" step="500" oninput="handleCustomPhaseChange()" class="w-20 text-xs font-extrabold text-slate-900 dark:text-white bg-transparent focus:outline-none" />
+                <input type="number" id="phaseInputFrom" value="10000" min="0" step="500" oninput="handleCustomPhaseChange()" class="w-24 text-xs font-extrabold text-slate-900 dark:text-white bg-transparent focus:outline-none" />
               </div>
               <span class="text-xs font-bold text-slate-500">➔</span>
               <div class="flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-emerald-900/15 dark:border-slate-700 rounded-xl px-2.5 py-1.5">
                 <span class="text-[11px] font-bold text-slate-400">To ₹</span>
-                <input type="number" id="phaseInputTo" value="20000" min="500" step="500" oninput="handleCustomPhaseChange()" class="w-20 text-xs font-extrabold text-slate-900 dark:text-white bg-transparent focus:outline-none" />
+                <input type="number" id="phaseInputTo" value="20000" min="500" step="500" oninput="handleCustomPhaseChange()" class="w-24 text-xs font-extrabold text-slate-900 dark:text-white bg-transparent focus:outline-none" />
               </div>
             </div>
           </div>
@@ -4201,7 +4205,7 @@
       }
     }
 
-    let phaseStepSize = 10000;
+    let phaseStepMode = 'double';
 
     function parseLocalYMD(dateStr) {
       if (!dateStr || typeof dateStr !== 'string') return new Date();
@@ -4381,11 +4385,11 @@
       };
     }
 
-    function setPhaseStepMode(step) {
-      phaseStepSize = step;
+    function setPhaseStepMode(mode) {
+      phaseStepMode = mode;
       const btns = document.querySelectorAll('#phaseStepToggle button');
       btns.forEach(b => {
-        if (parseInt(b.dataset.step, 10) === step) {
+        if (b.dataset.step === String(mode)) {
           b.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-900 dark:bg-emerald-600 text-white shadow-xs transition';
         } else {
           b.className = 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition';
@@ -4437,10 +4441,10 @@
       }
 
       const statusBadge = res.status === 'COMPLETED'
-        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">Completed ✅</span>`
+        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">Completed ✅</span>`
         : (res.status === 'IN_PROGRESS'
-          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200">In Progress ⚡</span>`
-          : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-600 border border-slate-200">Upcoming 🔒</span>`);
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 whitespace-nowrap shrink-0">In Progress ⚡</span>`
+          : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap shrink-0">Upcoming 🔒</span>`);
 
       const remToTarget = Math.max(0, toAmt - portfolioValue);
       const daysLabel = res.status === 'UPCOMING'
@@ -4450,7 +4454,7 @@
 
       grid.innerHTML = `
         <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-emerald-900/10 dark:border-slate-700 flex flex-col justify-between">
-          <div class="flex items-center justify-between gap-1 mb-1">
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
             <span class="text-[10px] font-bold uppercase text-slate-400">Range Status</span>
             ${statusBadge}
           </div>
@@ -4490,18 +4494,45 @@
       const events = buildMilestoneEventStream(closedTrades, state.capitalLogs || [], initialCapital);
       renderCustomPhaseInspector(events, initialCapital, portfolioValue);
 
-      const startAnchor = initialCapital < 10000 ? 5000 : 10000;
-      const phases = [];
-      for (let low = startAnchor; low < 100000; low += phaseStepSize) {
-        const high = Math.min(100000, low + phaseStepSize);
-        const analysis = analyzePhaseRange(events, initialCapital, portfolioValue, low, high);
-        phases.push({ low, high, ...analysis });
+      // Compute Doubling Ladder stats up to ₹1 Crore (10 doubles: 10k->20k->40k...->51.2L->1Cr)
+      const doubleSteps = [];
+      let dLow = 10000;
+      let dStep = 1;
+      while (dLow < 10000000) {
+        const dHigh = Math.min(10000000, dLow * 2);
+        const analysis = analyzePhaseRange(events, initialCapital, portfolioValue, dLow, dHigh);
+        doubleSteps.push({
+          low: dLow,
+          high: dHigh,
+          tag: dHigh === 10000000 ? `Double #${dStep} • ₹1 Cr 🏆` : `Double #${dStep}`,
+          ...analysis
+        });
+        dLow = dHigh;
+        dStep++;
       }
 
-      // Show completed + in-progress + next 2 upcoming phases (or toggle up to 1L seamlessly; ₹10k steps only has 9 rows total, so showing all 9 is super clean; for ₹5k steps cap upcoming at 2 after active to keep table compact)
-      const visiblePhases = phaseStepSize === 10000
-        ? phases
-        : phases.filter((p, idx) => p.status !== 'UPCOMING' || idx === 0 || phases[idx - 1]?.status !== 'UPCOMING' || phases[idx - 2]?.status !== 'UPCOMING');
+      const completedDoublesCount = doubleSteps.filter(s => s.status === 'COMPLETED').length;
+      const doublesBadge = document.getElementById('phaseDoublesSummaryBadge');
+      if (doublesBadge) {
+        doublesBadge.innerText = `${completedDoublesCount} / ${doubleSteps.length} Doubles ➔ ₹1 Cr`;
+      }
+
+      let visiblePhases = [];
+      if (phaseStepMode === 'double') {
+        visiblePhases = doubleSteps;
+      } else {
+        const stepSz = phaseStepMode === '5k' ? 5000 : 10000;
+        const startAnchor = initialCapital < 10000 ? 5000 : 10000;
+        const phases = [];
+        for (let low = startAnchor; low < 100000; low += stepSz) {
+          const high = Math.min(100000, low + stepSz);
+          const analysis = analyzePhaseRange(events, initialCapital, portfolioValue, low, high);
+          phases.push({ low, high, tag: null, ...analysis });
+        }
+        visiblePhases = stepSz === 10000
+          ? phases
+          : phases.filter((p, idx) => p.status !== 'UPCOMING' || idx === 0 || phases[idx - 1]?.status !== 'UPCOMING' || phases[idx - 2]?.status !== 'UPCOMING');
+      }
 
       const tbody = document.getElementById('phaseLedgerTableBody');
       const mobileContainer = document.getElementById('phaseLedgerMobileCards');
@@ -4520,11 +4551,14 @@
           const daysTxt = p.status === 'UPCOMING'
             ? '—'
             : `<b>${p.calendarDays === 0 ? '1d' : p.calendarDays + 'd'}</b> <span class="text-[10px] text-slate-400">(${p.activeDays} trading)</span>`;
+          const tagPill = p.tag
+            ? `<span class="mr-2 px-1.5 py-0.5 rounded text-[10px] font-extrabold ${p.high === 10000000 ? 'bg-amber-100 text-amber-800' : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'}">${p.tag}</span>`
+            : '';
 
           return `
             <tr onclick="setCustomPhasePreset(${p.low}, ${p.high})" class="cursor-pointer transition ${rowHighlight}" title="Click to inspect ₹${p.low.toLocaleString('en-IN')} to ₹${p.high.toLocaleString('en-IN')}">
               <td class="py-3 px-4 font-extrabold text-slate-900 dark:text-white whitespace-nowrap">
-                ${formatINR(p.low)} <span class="text-slate-400 font-normal">➔</span> ${formatINR(p.high)}
+                ${tagPill}${formatINR(p.low)} <span class="text-slate-400 font-normal">➔</span> ${formatINR(p.high)}
               </td>
               <td class="py-3 px-4 font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">${p.startDate ? formatDisplayDateIN(p.startDate) : '—'}</td>
               <td class="py-3 px-4 font-semibold ${p.status === 'COMPLETED' ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500'} whitespace-nowrap">
@@ -4548,9 +4582,13 @@
             : (p.status === 'IN_PROGRESS'
               ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">${p.progressPct.toFixed(0)}% Active ⚡</span>`
               : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500 border border-slate-200">Upcoming 🔒</span>`);
+          const tagHtml = p.tag
+            ? `<span class="inline-block mb-1 px-1.5 py-0.5 rounded text-[10px] font-extrabold ${p.high === 10000000 ? 'bg-amber-100 text-amber-800' : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'}">${p.tag}</span>`
+            : '';
 
           return `
             <div onclick="setCustomPhasePreset(${p.low}, ${p.high})" class="p-3.5 rounded-xl border ${p.status === 'IN_PROGRESS' ? 'border-emerald-300 bg-emerald-50/30 dark:bg-emerald-950/20' : 'border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50'} ${p.status === 'UPCOMING' ? 'opacity-65' : ''}">
+              ${tagHtml}
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="text-xs font-extrabold text-slate-900 dark:text-white">${formatINR(p.low)} ➔ ${formatINR(p.high)}</span>
                 ${statusPill}
